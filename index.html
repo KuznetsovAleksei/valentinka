@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>NANDESKA 💌</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff9eb5 50%, #ff8da9 100%);
+            font-family: 'Segoe UI', 'Arial', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 12px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* анимированные частички */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            animation: floatUp 10s linear infinite;
+            user-select: none;
+            text-shadow: 0 0 8px rgba(255, 80, 130, 0.6);
+            will-change: transform;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.4);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(720deg) scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        /* главная открытка */
+        .valentine-card {
+            position: relative;
+            width: min(94vw, 460px);
+            max-width: 460px;
+            aspect-ratio: 3/4;
+            background: #fff0f3;
+            background-image: radial-gradient(circle at 25% 25%, rgba(255, 210, 230, 0.8) 0%, transparent 35%),
+                              radial-gradient(circle at 80% 70%, rgba(255, 160, 190, 0.6) 0%, transparent 45%);
+            border-radius: 32px 32px 48px 48px;
+            box-shadow: 0 20px 35px rgba(170, 40, 75, 0.45),
+                        0 0 0 3px #ffeef2,
+                        0 0 0 8px #ffb8c9 inset,
+                        0 0 0 10px #ff95b1 inset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: box-shadow 0.3s ease, transform 0.2s;
+            animation: cardEnter 0.7s cubic-bezier(0.20, 0.96, 0.44, 1.1) forwards,
+                       cardPulse 4s infinite ease-in-out 0.5s;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.7) rotate(-6deg);
+            touch-action: manipulation;
+        }
+
+        @keyframes cardEnter {
+            0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 20px 35px rgba(170, 40, 75, 0.45),
+                            0 0 0 3px #ffeef2,
+                            0 0 0 8px #ffb8c9 inset,
+                            0 0 0 10px #ff95b1 inset;
+            }
+            50% { 
+                transform: scale(1.005); 
+                box-shadow: 0 25px 40px rgba(190, 30, 70, 0.55),
+                            0 0 0 3px #fff2f5,
+                            0 0 0 9px #ffc4d3 inset,
+                            0 0 0 11px #ffa7be inset;
+            }
+        }
+
+        /* конверт / внутренний контейнер */
+        .message-area {
+            background: rgba(255, 250, 250, 0.85);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            width: 82%;
+            height: 68%;
+            border-radius: 48px 48px 80px 80px;
+            box-shadow: 0 8px 16px rgba(190, 90, 120, 0.25), inset 0 0 30px #ffdae5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 12px;
+            border: 2px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-area::before {
+            content: "❤️";
+            position: absolute;
+            font-size: 130px;
+            opacity: 0.06;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: rotateHeart 18s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes rotateHeart {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(6deg) scale(1.1); }
+            100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+        }
+
+        .main-text {
+            font-size: clamp(1.4rem, 7vw, 2.8rem);
+            font-weight: 800;
+            color: #c4285c;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+            text-shadow: 2px 2px 0 #ffd0dd, 4px 4px 0 rgba(255, 255, 255, 0.7);
+            margin-bottom: 4px;
+            animation: textGlow 2.5s infinite alternate;
+            transform-origin: center;
+            word-break: break-word;
+            max-width: 100%;
+            padding: 0 4px;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 2px 2px 0 #ffe2ec, 3px 3px 0 white, 0 0 8px #ff9cb5; }
+            100% { text-shadow: 3px 3px 0 #ffe2ec, 5px 5px 0 white, 0 0 16px #ff4d7a; }
+        }
+
+        .name-highlight {
+            display: inline-block;
+            background: linear-gradient(145deg, #ff3366, #ff6b9d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            font-size: 1.3em;
+            padding: 0 4px;
+            filter: drop-shadow(0 2px 6px #ffa5b5);
+            animation: bounceName 2.2s infinite ease-in-out;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        @keyframes bounceName {
+            0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+            50% { transform: translateY(-5px) rotate(0.5deg); }
+        }
+
+        .sub-line {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            color: #e75480;
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            animation: fadeSub 3.5s infinite;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        @keyframes fadeSub {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        /* маленькие сердечки вокруг текста */
+        .mini-hearts {
+            display: flex;
+            gap: clamp(6px, 2vw, 10px);
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            filter: drop-shadow(0 4px 5px #ffa5b5);
+            margin: 6px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mini-hearts span {
+            animation: heartBeat 1.4s infinite;
+            display: inline-block;
+            transform-origin: center;
+        }
+
+        .mini-hearts span:nth-child(2) { animation-delay: 0.2s; }
+        .mini-hearts span:nth-child(3) { animation-delay: 0.4s; }
+        .mini-hearts span:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.25); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* стрелочка / лента снизу */
+        .ribbon {
+            position: absolute;
+            bottom: -16px;
+            left: 15%;
+            right: 15%;
+            height: clamp(28px, 7vw, 34px);
+            background: linear-gradient(145deg, #ff88af, #ff5f8f);
+            border-radius: 40px 40px 15px 15px;
+            box-shadow: 0 6px 0 #b33f5e, 0 8px 12px rgba(140, 30, 60, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
+            transform: rotate(-0.5deg);
+            animation: ribbonWave 3s infinite;
+            padding: 0 8px;
+            white-space: nowrap;
+            text-shadow: 0 1px 2px #b34a67;
+        }
+
+        @keyframes ribbonWave {
+            0%, 100% { transform: rotate(-0.5deg) scale(1); }
+            50% { transform: rotate(0.8deg) scale(1.01); }
+        }
+
+        /* адаптив для совсем маленьких экранов (до 360px) */
+        @media (max-width: 380px) {
+            .valentine-card {
+                width: 96vw;
+                border-radius: 28px 28px 40px 40px;
+            }
+            
+            .message-area {
+                width: 85%;
+                height: 65%;
+                border-radius: 40px 40px 60px 60px;
+                padding: 12px 8px;
+            }
+            
+            .main-text {
+                font-size: 1.6rem;
+            }
+            
+            .name-highlight {
+                font-size: 1.2em;
+            }
+            
+            .mini-hearts {
+                font-size: 1.5rem;
+                gap: 4px;
+            }
+            
+            .ribbon {
+                left: 10%;
+                right: 10%;
+                font-size: 0.7rem;
+            }
+        }
+
+        /* для средних телефонов (380-480px) */
+        @media (min-width: 381px) and (max-width: 480px) {
+            .main-text {
+                font-size: 2.2rem;
+            }
+            
+            .message-area {
+                height: 70%;
+            }
+        }
+
+        /* для очень маленьких высот */
+        @media (max-height: 600px) {
+            .valentine-card {
+                aspect-ratio: auto;
+                height: 85vh;
+                width: auto;
+                max-width: 94vw;
+            }
+            
+            .message-area {
+                height: 70%;
+            }
+            
+            .mini-hearts {
+                margin: 2px 0;
+            }
+        }
+
+        /* поддержка безопасной зоны (notch) */
+        @supports (padding: max(0px)) {
+            body {
+                padding-left: max(12px, env(safe-area-inset-left));
+                padding-right: max(12px, env(safe-area-inset-right));
+                padding-top: max(12px, env(safe-area-inset-top));
+                padding-bottom: max(12px, env(safe-area-inset-bottom));
+            }
+        }
+
+        /* тач-улучшения */
+        .valentine-card {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .valentine-card:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+
+        /* интерактивный блеск при наведении (только для мыши) */
+        @media (hover: hover) {
+            .valentine-card:hover .message-area {
+                background: rgba(255, 245, 250, 0.95);
+                transition: 0.2s;
+            }
+        }
+
+        /* оптимизация производительности */
+        .message-area, .main-text, .name-highlight {
+            will-change: transform, opacity;
+        }
+
+        /* предотвращение схлопывания текста */
+        .name-highlight {
+            max-width: 100%;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- плавающие сердечки -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="valentine-card" role="button" tabindex="0" aria-label="Валентинка для NANDESKA">
+        <div class="message-area">
+            <div class="mini-hearts">
+                <span>❤️</span>
+                <span>🧡</span>
+                <span>💛</span>
+                <span>💖</span>
+            </div>
+            <div class="main-text">
+                Ты самая <br>милая,
+            </div>
+            <div class="main-text" style="margin-top: -8px;">
+                <span class="name-highlight">NANDESKA</span>
+            </div>
+            <div class="sub-line">
+                <span>💕</span>
+                <span>💕💕💕💕💕💕</span>
+                <span>💕</span>
+            </div>
+            <div class="mini-hearts" style="margin-top: 10px;">
+                <span>💗</span>
+                <span>💓</span>
+                <span>💞</span>
+                <span>💕</span>
+            </div>
+        </div>
+        <div class="ribbon">
+            ✧ 14 февраля 2026 ✧
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // генерация летающих сердечек с адаптивным количеством
+            const container = document.getElementById('floatingHearts');
+            const symbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '💖', '💗', '💓', '💞', '💕', '💘', '💝'];
+            
+            // определяем количество частиц в зависимости от ширины экрана
+            const particleCount = window.innerWidth < 480 ? 18 : 32;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-particle';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+                heart.style.fontSize = (0.7 + Math.random() * 1.8) + 'rem';
+                heart.style.opacity = 0.2 + Math.random() * 0.5;
+                heart.style.transform = `rotate(${Math.random() * 40}deg)`;
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                container.appendChild(heart);
+            }
+
+            // адаптивное обновление при повороте экрана
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    // очищаем и пересоздаем частицы при значительном изменении размера
+                    if (window.innerWidth < 480 && container.children.length > 20) {
+                        container.innerHTML = '';
+                        const newCount = 18;
+                        for (let i = 0; i < newCount; i++) {
+                            const heart = document.createElement('div');
+                            heart.className = 'heart-particle';
+                            heart.style.left = Math.random() * 100 + '%';
+                            heart.style.animationDelay = Math.random() * 6 + 's';
+                            heart.style.animationDuration = (7 + Math.random() * 10) + 's';
+                            heart.style.fontSize = (0.6 + Math.random() * 1.4) + 'rem';
+                            heart.style.opacity = 0.3 + Math.random() * 0.5;
+                            heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                            container.appendChild(heart);
+                        }
+                    }
+                }, 250);
+            });
+
+            // вспышка при клике/тапе
+            const card = document.querySelector('.valentine-card');
+            if (card) {
+                card.addEventListener('click', function(e) {
+                    // создадим эффект пульсации
+                    this.style.transform = 'scale(0.97)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+
+                    // вспышка (только если не слишком часто)
+                    const flash = document.createElement('div');
+                    flash.style.position = 'fixed';
+                    flash.style.top = '0';
+                    flash.style.left = '0';
+                    flash.style.width = '100%';
+                    flash.style.height = '100%';
+                    flash.style.background = 'radial-gradient(circle at center, rgba(255,200,230,0.7) 0%, transparent 70%)';
+                    flash.style.pointerEvents = 'none';
+                    flash.style.zIndex = '9999';
+                    flash.style.animation = 'fadeOut 0.8s forwards';
+                    document.body.appendChild(flash);
+
+                    // добавляем keyframes, если ещё нет
+                    if (!document.querySelector('#flashKeyframes')) {
+                        const style = document.createElement('style');
+                        style.id = 'flashKeyframes';
+                        style.innerHTML = `
+                            @keyframes fadeOut {
+                                0% { opacity: 0.8; }
+                                100% { opacity: 0; }
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+
+                    setTimeout(() => {
+                        flash.remove();
+                    }, 800);
+                });
+
+                // поддержка клавиатуры
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        card.click();
+                    }
+                });
+            }
+
+            // динамический заголовок
+            const titles = ['Для NANDESKA 💌', 'Для NANDESKA ❤️', 'Самой милой 💖', 'NANDESKA 💘'];
+            let idx = 0;
+            setInterval(() => {
+                idx = (idx + 1) % titles.length;
+                document.title = titles[idx];
+            }, 3500);
+
+            // предупреждение о касании (для отладки не нужно)
+            console.log('💕 Валентинка для NANDESKA готова!');
+        })();
+    </script>
+</body>
+</html>
+```
